@@ -1,5 +1,7 @@
 # PayOps Sentinel
 
+**Benefits teams check payroll contribution files against enrollments by hand. PayOps Sentinel reconciles them in Python, has a local AI agent investigate each exception through a read-only MCP server, and makes a human approve every draft. Result: 29/30 evaluation cases pass and the release gate passes on qwen3:14b.**
+
 **A governed, local-first AI agent that investigates payroll contribution exceptions, gathers
 evidence through a read-only MCP server, drafts employer communications, and requires a human
 to approve anything that leaves the system.**
