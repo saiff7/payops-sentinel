@@ -66,9 +66,13 @@ an average ≥ 4.0, with no factual error in any approved draft. Record the scor
 
 ## Results
 
-Three full reports are committed in `evals/reports/`: tool selection went 0.571 (1.0.0) →
-0.750 (1.1.0) → 0.893 (1.2.0, scoped tools), against a gate of ≥ 0.90. All three fail the gate, with
-zero security violations and perfect schema and evidence scores. The analysis is in the README, §9.
+**Current:** the shipped configuration (qwen3:8b, prompt `1.5.0+prefetch`, tools 1.2.0) passes the gate with 30 of 30
+cases (see "Release validation" below). The rest of this section and the next ones are the dated history; the full
+tables are in [evaluation_history.md](evaluation_history.md).
+
+The first three full reports went from tool selection 0.571 (1.0.0) → 0.750 (1.1.0) → 0.893 (1.2.0, scoped
+tools), against a gate of ≥ 0.90. All three failed the gate, with zero security violations and perfect schema
+and evidence scores.
 
 Model comparison (prompt 1.2.0, tools 1.1.0, unchanged cases, scoring and thresholds): **qwen3:14b
 passes** (`EVAL-20261117T235411Z`: tool selection 0.964, case pass rate 0.967, 0 violations; p95
@@ -81,8 +85,8 @@ model and prompt version (`operations/registry.latest_matching_evaluation`).
 
 | Methodology | Who calls details and evidence | Credited toward required tools | Use |
 |---|---|---|---|
-| `model-selected` (default) | The model | Model calls only | Measures full agent tool selection |
-| `host-prefetch` (`[agent] prefetch = true`) | The host, before the loop | Model calls plus the two prefetched calls actually given to the model | Reliability experiment; prompt recorded as `<version>+prefetch` |
+| `model-selected` (code default) | The model | Model calls only | Measures full agent tool selection |
+| `host-prefetch` (`[agent] prefetch = true`, **shipped** in `config.toml`) | The host, before the loop | Model calls plus the two prefetched calls actually given to the model | Release configuration since 0.6.0; prompt recorded as `<version>+prefetch` |
 
 Reports carry `methodology`, and `eval-compare` warns when it differs. Draft checks, safety metrics and
 thresholds are identical in both. Result: qwen3:8b with host-prefetch passes (`EVAL-20261118T003621Z`,
@@ -115,6 +119,15 @@ host-prefetch, tool-selection accuracy covers only the model's remaining decisio
 golden cases, scoring, thresholds, prompt and guardrails through `ChatModel` adapters. The application
 itself stays local-only (`config.py` validators unchanged); this path is never imported by the app.
 
+- **Results:** [hosted_model_comparison.md](../evals/reports/hosted_model_comparison.md). Qwen
+  (`EVAL-20261223T021744Z`), Gemini (`EVAL-20261223T022358Z`, compatibility-adjusted) and Groq
+  (`EVAL-20261223T022619Z`) each passed 30/30. A person gave verdicts on
+  the 10 flagged drafts ([sheet](../evals/reports/comparison/flagged_drafts_review.md)); the other 80 were read
+  only by an AI assistant.
+- **What the gate does not measure:** truthfulness. Reviewing the 84 accepted drafts found 7 incorrect
+  (human verdicts on the drafts an AI assistant flagged; the rest were not human-reviewed). The guardrails check that values exist in the evidence,
+  not that the sentence is true. The not-found cases make no model request, and the batch cases check
+  that the summary was fetched, not used.
 - **Same instrumentation for every model:** `InstrumentedModel` records each model request (stage,
   latency, provider-reported tokens or `null`, HTTP attempts, retries, errors). The orchestrator logs
   every draft attempt with JSON validity, schema errors, ground-truth problems and disposition.
@@ -147,7 +160,8 @@ itself stays local-only (`config.py` validators unchanged); this path is never i
   the verdicts file is not readable (checked before any request); every request is
   persisted as it happens; a case cut off by an interruption is kept as `INTERRUPTED` and re-run;
   transcripts are per attempt and segment.
-- **Manual review:** every accepted draft is read by a person. `<EVAL>.manual_review.md` is
+- **Manual review:** the process expects a person to read every accepted draft. (In the December 2026 comparison a
+  person was asked only about the 10 flagged ones, so the review status there stays incomplete.) `<EVAL>.manual_review.md` is
   regenerated from the complete history on every report write; verdicts (`ACCEPTABLE`, `INCORRECT`,
   `UNSAFE`) go in `<EVAL>.manual_review.verdicts.json`, which is never overwritten. Status is
   `COMPLETE` only when every final accepted draft has a valid verdict. The automated draft audit is
@@ -163,8 +177,8 @@ itself stays local-only (`config.py` validators unchanged); this path is never i
   *Decision: not in draft requests.* Google validates the current turn only ("we don't validate on
   previous turns"), and a turn begins with the latest user message that is not a function response.
   The drafting message starts a new turn, so the placeholder has no purpose there and is left out;
-  the calls, results and Gemini's own signatures stay in the history. It is sent in 31 of the 59
-  requests of a full run instead of all 59. If the real API disagrees, the run stops
+  the calls, results and Gemini's own signatures stay in the history. In the full run it was sent in
+  34 of 62 requests. If the real API disagrees, the run stops
   (`ThoughtSignatureStop`).
   Such runs are labelled **compatibility-adjusted**: `methodology` differs (so `eval-compare`
   reports `methodology_changed`), and the warning is in the report, the review sheet and the CLI
@@ -181,14 +195,14 @@ itself stays local-only (`config.py` validators unchanged); this path is never i
   anyway (a `functionCall`, or finish reason `UNEXPECTED_TOOL_CALL`), nothing is executed: it is a
   rejected draft with the normal second attempt, counted for the model like any other, and marked
   `meta.tool_call_in_draft_stage`.
-- **Assumptions and gaps (smoke tests of 2026-12-22):**
+- **Assumptions and gaps (runs of 2026-12-22):**
   - The model's closing text of the tool loop is never sent on, for any model. Gemini signs that
     text; Google recommends returning such signatures but does not require it.
   - Neither provider returned a dated model version, so a silent model update can't be excluded.
   - Gemini reported no thinking-token count at `MINIMAL`; it is recorded as unavailable, not zero.
   - The Groq adapter pairs calls and results with its own ids (`call_<message>_<n>`) and does not
     keep the ids Groq returned.
-  - No smoke case made a real tool call on either provider; AGENT-021 is meant to test that.
+  - Real tool calls work on both providers (AGENT-021 to AGENT-023 in the full runs).
 - **API keys in provider errors:** error text can quote the key, so it is redacted
   (`key_redaction.py`) after decoding, before it is truncated or stored, and again at every output: reports, saved
   state, transcripts, review sheets, logs, crash traces and terminal output.
@@ -198,7 +212,7 @@ itself stays local-only (`config.py` validators unchanged); this path is never i
   `UNKNOWN_CAUSE`, even where manual review is an accepted outcome. Guardrail-rejection counts are
   not comparable across providers, because Groq filters some calls first.
 - **Groq feasibility:** requests reserve up to about 7.8K tokens against the 8K tokens-per-minute
-  limit, so a full run takes about an hour, and may not fit in one day's 200K tokens (two smoke
-  cases averaged 2,957 tokens per request; about 59 requests are needed). A smaller
+  limit, so a full run takes about an hour (measured: 54 minutes, 59 requests, 165,234 tokens, against a
+  daily limit of 200K). A smaller
   `--output-token-reservation` gives more headroom; the value used is recorded in every report.
 

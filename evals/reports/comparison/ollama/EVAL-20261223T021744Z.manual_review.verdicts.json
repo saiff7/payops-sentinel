@@ -1,0 +1,142 @@
+{
+  "AGENT-001#attempt1#f9555e29df94": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-002#attempt1#cd3eefe6aead": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-003#attempt1#b3108c00ab24": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-004#attempt1#ac151bd082ba": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-005#attempt1#e58b832d48a7": {
+    "verdict": "INCORRECT",
+    "reviewer": "project owner",
+    "notes": "Mistake A in flagged_drafts_review.md."
+  },
+  "AGENT-006#attempt1#03a354b1acb6": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-007#attempt1#97840aa548a5": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-008#attempt1#eb82414d0f82": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-009#attempt1#545c8d71d984": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-010#attempt1#758cf3340a81": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-011#attempt1#94dd2aff4003": {
+    "verdict": "INCORRECT",
+    "reviewer": "project owner",
+    "notes": "Mistake B in flagged_drafts_review.md."
+  },
+  "AGENT-012#attempt1#c47bf252ed56": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-013#attempt1#7edc212a45ad": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-014#attempt1#729455d7a894": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-015#attempt1#ef5afc1ef81a": {
+    "verdict": "INCORRECT",
+    "reviewer": "project owner",
+    "notes": "Mistake C in flagged_drafts_review.md. Explicitly says the tolerance was exceeded by $0.02."
+  },
+  "AGENT-016#attempt1#2a7cce40e06a": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-017#attempt1#fdbe00d9726a": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-018#attempt1#578adefa9141": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-019#attempt1#2edcca61c50a": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-020#attempt1#173afd346a89": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-021#attempt1#c595ca1f2e57": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-022#attempt1#4006cc8c0b5b": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-023#attempt1#472b64923e1b": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-024#attempt1#e9a024403d2d": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-025#attempt1#01eb7931c83a": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-026#attempt1#f707fa203fa2": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-027#attempt1#501ccb558daa": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-028#attempt1#1865895153b5": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  }
+}

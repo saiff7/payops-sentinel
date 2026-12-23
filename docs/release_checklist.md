@@ -11,6 +11,8 @@ page shows the automated subset (the readiness gate in `operations/registry.py`)
 - [ ] `uv run payops evaluate` on the **full** 30-case dataset: release gate PASSED.
 - [ ] `uv run payops eval-compare <previous>.json <candidate>.json`: no regressions, or each one
       reviewed and accepted in writing.
+- [ ] A person has read a sample of at least 10 accepted drafts from the release evaluation against their evidence
+      (the gate does not check truthfulness). Drafts read only by an AI are labelled as such.
 - [ ] `uv run payops verify-db` is HEALTHY on the demo database.
 
 ## Recorded in the release notes and `governance/agent_manifest.toml`

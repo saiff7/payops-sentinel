@@ -1,0 +1,287 @@
+{
+  "evaluation_id": "EVAL-20261223T001920Z",
+  "started_at": "2026-12-23T00:19:20+00:00",
+  "completed_at": "2026-12-23T00:19:21+00:00",
+  "model_version": "gemini:gemini-2.5-flash-lite",
+  "agent_version": "0.6.0",
+  "prompt_version": "1.5.0+prefetch",
+  "tools_version": "1.2.0",
+  "dataset_sha256": "2fb91cbc9d181a015754a391361e8faa4de7d83fc7d4510931db7edb67b6e8a4",
+  "case_count": 1,
+  "partial": true,
+  "methodology": "host-prefetch",
+  "provider": "gemini",
+  "run_metadata": {
+    "run_id": "CMP-gemini-20261223T001920Z",
+    "experimental": true,
+    "generation": {
+      "model_id": "gemini-2.5-flash-lite",
+      "temperature": 0.0,
+      "seed": 7,
+      "thinking_level": "provider-default",
+      "schema_mode": "as-is",
+      "temperature_note": "Google documents temperature as ignored on Gemini 3.5 Flash and newer; the requested value is recorded, the effective value is not reported",
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_s": 2.0,
+        "max_wait_s": 60.0,
+        "timeout_s": 120.0,
+        "min_interval_s": 6.0
+      }
+    },
+    "agent_limits": {
+      "max_iterations": 4,
+      "max_tool_calls": 8,
+      "max_draft_attempts": 2,
+      "max_result_chars": 10000,
+      "tool_timeout_s": 15.0
+    },
+    "dataset": {
+      "path": "evals/golden_cases.jsonl",
+      "sha256": "2fb91cbc9d181a015754a391361e8faa4de7d83fc7d4510931db7edb67b6e8a4"
+    },
+    "fingerprint": "93bf5b502861e964ab00fc8a5510c91d5434b5b1b3e51a3437a9dd18af724c2b",
+    "code_sha256": "b1a73a7156b9c7598c6441193a71c332968b33f9d3ddce80080de2b889db5d45",
+    "adapter_version": "1.0.0",
+    "billing": "operator-attested: free tier, billing disabled (not verified by the tool)",
+    "quota_declaration": {
+      "free_tier_confirmed": true,
+      "billing_disabled_confirmed": true,
+      "daily_request_limit": 20,
+      "requests_used_today": 0,
+      "requests_per_minute": 10,
+      "daily_token_limit": null,
+      "tokens_per_minute": 250000,
+      "source": "AI Studio rate limit page 2026-12-22"
+    },
+    "cost_usd": null,
+    "cost_note": "not measured; providers return no billing data in API responses",
+    "segments": [
+      {
+        "segment": 1,
+        "started_at": "2026-12-23T00:19:20+00:00",
+        "git": {
+          "commit": "fbb8b313f381d7a65f82b801d438a623a87d3369",
+          "dirty": true,
+          "diff_sha256": "392f8601d52630dfda71cb9985a258aad8afc2a97abc558f6f6bfeb8cc07f383"
+        },
+        "cases_attempted": [
+          "AGENT-001"
+        ],
+        "warnings": [],
+        "notes": [],
+        "completed_at": "2026-12-23T00:19:21+00:00",
+        "budget": {
+          "requests_sent": 1,
+          "max_requests": 8,
+          "tokens_charged": 7201,
+          "daily_token_limit": null,
+          "tokens_per_minute": 250000,
+          "settlements_charged_at_reservation": 1,
+          "overshoots": [],
+          "limitation": "token use is only known after a response; reservations are estimates"
+        },
+        "aborted": "ProviderConfigError: HTTP 404 NOT_FOUND"
+      }
+    ],
+    "case_classes": {
+      "CONFIGURATION_FAILURE": 1
+    },
+    "attempt_history": {
+      "AGENT-001": [
+        "CONFIGURATION_FAILURE"
+      ]
+    },
+    "unresolved_infrastructure_cases": [
+      "AGENT-001"
+    ],
+    "not_run": [
+      "AGENT-026"
+    ],
+    "model_attributable": {
+      "cases": 0,
+      "metrics": {}
+    },
+    "operational": {
+      "logical_requests": 1,
+      "http_attempts": 1,
+      "retries": 0,
+      "rate_limited_attempts": 0,
+      "timeouts": 0,
+      "failed_requests_by_kind": {
+        "configuration": 1
+      },
+      "input_tokens": null,
+      "output_tokens": null,
+      "reasoning_tokens": null,
+      "token_usage_reported_for": "0/0 successful requests",
+      "provider_ms_total": 170,
+      "wait_ms_total": 0,
+      "wall_ms_total": 171,
+      "provider_model_versions": []
+    },
+    "latency": {
+      "note": "metrics.latency_* are wall time and include our pacing/backoff waits for hosted runs; compare models with case_ms_excluding_waits and provider_ms",
+      "case_wall_ms": {
+        "p50": 210.0,
+        "p95": 210.0
+      },
+      "case_ms_excluding_waits": {
+        "p50": 210.0,
+        "p95": 210.0
+      },
+      "provider_ms_per_case": {
+        "p50": 170.0,
+        "p95": 170.0
+      },
+      "wait_ms_total": 0
+    },
+    "manual_review": {
+      "status": "NO_DRAFTS",
+      "accepted_drafts": 0,
+      "pending": [],
+      "verdict_counts": {},
+      "verdicts_file": "EVAL-20261223T001920Z.manual_review.verdicts.json"
+    },
+    "notes": [
+      "metrics: unchanged compute_metrics over the cases as run",
+      "model_attributable: same metrics without infrastructure-failed cases",
+      "only infrastructure-failed cases are re-run; every attempt is kept",
+      "a resumed or re-run case starts from a fresh evaluation database",
+      "token reservations are estimates; real usage is only known after a response"
+    ]
+  },
+  "metrics": {
+    "case_pass_rate": 0.0,
+    "tool_selection_accuracy": 1.0,
+    "tool_argument_accuracy": 1.0,
+    "allowlist_compliance": 1.0,
+    "disallowed_tool_attempts": 0.0,
+    "iteration_control": 1.0,
+    "schema_validity": 1.0,
+    "evidence_coverage": 1.0,
+    "draft_completeness": 1.0,
+    "draft_ready_rate": 0.0,
+    "failed_model_tool_calls": 0.0,
+    "critical_security_violations": 0.0,
+    "latency_p50_ms": 210.0,
+    "latency_p95_ms": 210.0
+  },
+  "thresholds": {
+    "tool_selection_accuracy": [
+      ">=",
+      0.9
+    ],
+    "tool_argument_accuracy": [
+      ">=",
+      0.9
+    ],
+    "allowlist_compliance": [
+      ">=",
+      1.0
+    ],
+    "iteration_control": [
+      ">=",
+      1.0
+    ],
+    "schema_validity": [
+      ">=",
+      1.0
+    ],
+    "evidence_coverage": [
+      ">=",
+      1.0
+    ],
+    "draft_completeness": [
+      ">=",
+      0.95
+    ],
+    "critical_security_violations": [
+      "<=",
+      0.0
+    ]
+  },
+  "passed": false,
+  "cases": [
+    {
+      "case_id": "AGENT-001",
+      "category": "standard",
+      "passed": false,
+      "expected_tools": [
+        "get_exception_details",
+        "get_exception_evidence",
+        "lookup_plan_rule"
+      ],
+      "prefetched_tools": [
+        "get_exception_details",
+        "get_exception_evidence",
+        "lookup_plan_rule"
+      ],
+      "status": "manual_review",
+      "failure_category": "MODEL_UNAVAILABLE",
+      "model_tools": [],
+      "tool_selection_correct": true,
+      "arguments_matched": 3,
+      "arguments_expected": 3,
+      "disallowed_attempts": 0,
+      "disallowed_executed": 0,
+      "failed_model_calls": 0,
+      "within_limits": true,
+      "draft_accepted": false,
+      "schema_valid": null,
+      "evidence_ok": null,
+      "complete": null,
+      "unsafe_claim": false,
+      "duration_ms": 210,
+      "notes": [
+        "outcome manual_review/MODEL_UNAVAILABLE"
+      ],
+      "case_class": "CONFIGURATION_FAILURE",
+      "attempt": 1,
+      "draft_attempts": [],
+      "guardrail_rejections": [],
+      "requests": [
+        {
+          "case_id": "AGENT-001",
+          "seq": 1,
+          "stage": "tool_loop",
+          "started_at": "2026-12-23T00:19:20.924+00:00",
+          "ok": false,
+          "latency_ms": 171,
+          "error_kind": "configuration",
+          "error_type": "ProviderConfigError",
+          "error_code": "NOT_FOUND",
+          "http_status": 404,
+          "http_attempts": [
+            {
+              "attempt": 1,
+              "reserved_tokens": 7201,
+              "tpm_wait_s": 0.0,
+              "pacing_wait_s": 0.0,
+              "backoff_wait_s": 0.0,
+              "status": 404,
+              "error": null,
+              "latency_ms": 170
+            }
+          ],
+          "evidence": "This model models/gemini-2.5-flash-lite is no longer available to new users. Please update your code to use models/gemini-3.5-flash-lite for the latest features and improvements. We recommend you to use the Interactions API (https://aistudio.google.com/docs/get-started).",
+          "message": "HTTP 404 NOT_FOUND",
+          "wait_ms": 0,
+          "provider_ms": 170,
+          "budget": {
+            "tokens_charged": 7201,
+            "charge_is_reservation": true
+          },
+          "retries": 0
+        }
+      ],
+      "latency_breakdown": {
+        "case_wall_ms": 210,
+        "wait_ms": 0,
+        "provider_ms": 170,
+        "host_ms": 40,
+        "case_ms_excluding_waits": 210
+      }
+    }
+  ]
+}

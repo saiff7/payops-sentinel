@@ -1,0 +1,12 @@
+{
+  "AGENT-001#attempt1#75fe04fd47f0": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-026#attempt1#228236a04e52": {
+    "verdict": "INCORRECT",
+    "reviewer": "project owner",
+    "notes": "Mistake E in flagged_drafts_review.md. Smoke test."
+  }
+}

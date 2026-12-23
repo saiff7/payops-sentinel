@@ -130,7 +130,7 @@ Synthetic data is generated, never hand-edited: change `synthetic.py`, then `pay
   safeguards, telemetry, readiness gate. 184 tests passing (+2 live Ollama).
 - **Phase 4 (complete):** 30-case evaluation harness (`operations/evaluations.py`, release gate,
   JSON + DB reports, regression compare), backup/verify-db, agent kill switch, CI workflow,
-  docs (architecture, data dictionary, threat model, evaluation plan, runbook, handover, release
+  docs (architecture, data dictionary, threat model, evaluation plan, evaluation history, runbook, handover, release
   checklist), README. 209 tests + 2 live.
 - **Evaluation status:** qwen3:8b FAILS the gate narrowly: tool selection 0.571 (1.0.0) → 0.750
   (1.1.0) → 0.893 (1.2.0, task-scoped tools; 25/28). 0 security violations. Release blocked.
@@ -150,7 +150,7 @@ Synthetic data is generated, never hand-edited: change `synthetic.py`, then `pay
   requested context tools; 1.5.0 prefetches the applicable plan rule.
 - Task-scoped tools: `guardrails.scope_tools` hides `lookup_plan_rule` when no rule applies; calls to
   tools not offered are rejected (`REJECTED_NOT_OFFERED`). Package 0.5.0, prompt 1.2.0, tools 1.1.0.
-- **Model comparison (experimental; smoke-tested only, no full run yet):** `model_comparison/` adds Gemini + Groq adapters behind
+- **Model comparison (experimental; full runs done 2026-12-22, human verdicts recorded for the 10 flagged drafts, `flagged_drafts_review.md`; the other 80 are AI-reviewed only):** `model_comparison/` adds Gemini + Groq adapters behind
   `ChatModel`, identical instrumentation for every model (`InstrumentedModel`), a pre-send $0 budget
   guard, case attribution (security / model / infrastructure / unknown), every draft attempt logged by
   the orchestrator (`draft_attempt_log`), reports in `evals/reports/comparison/<provider>/`, transcripts
@@ -160,7 +160,10 @@ Synthetic data is generated, never hand-edited: change `synthetic.py`, then `pay
   with a separate verdicts file, run lock + code hash + INTERRUPTED attempts.
   Smoke 2026-12-22: Groq `gpt-oss-120b` 2/2 (`EVAL-20261223T001054Z`); Gemini `2.5-flash-lite` closed
   to new users (`…001920Z`); `3.5-flash-lite` stopped on unsigned prefetched calls (`…003314Z`),
-  then 2/2 with the placeholder (`…015438Z`, compatibility-adjusted). No real tool call tested yet.
+  then 2/2 with the placeholder (`…015438Z`, compatibility-adjusted).
+  Full runs, code `801bdd0a6c2f`, all 30/30 and gate PASSED: Qwen `EVAL-20261223T021744Z`, Gemini
+  `…022358Z` (adjusted), Groq `…022619Z`. Report: `evals/reports/hosted_model_comparison.md`. The gate
+  misses false sentences built from real values (7 of 84 drafts by human verdict: Qwen 3, Groq 4, Gemini 0). Claim no winner.
   Opt-in `--gemini-unsigned-prefetch-calls placeholder` = compatibility-adjusted, never equivalent
   to Qwen/Groq; default stays `stop`.
 - Rule: any prompt/tool/guardrail/model change needs a full `payops evaluate` + compare before release;

@@ -1,0 +1,483 @@
+{
+  "evaluation_id": "EVAL-20261223T020855Z",
+  "started_at": "2026-12-23T02:08:55+00:00",
+  "completed_at": "2026-12-23T02:10:57+00:00",
+  "model_version": "groq:openai/gpt-oss-120b",
+  "agent_version": "0.6.0",
+  "prompt_version": "1.5.0+prefetch",
+  "tools_version": "1.2.0",
+  "dataset_sha256": "2fb91cbc9d181a015754a391361e8faa4de7d83fc7d4510931db7edb67b6e8a4",
+  "case_count": 1,
+  "partial": true,
+  "methodology": "host-prefetch",
+  "provider": "groq",
+  "run_metadata": {
+    "run_id": "CMP-groq-20261223T020855Z",
+    "experimental": true,
+    "generation": {
+      "model_id": "openai/gpt-oss-120b",
+      "temperature": 0.0,
+      "seed": 7,
+      "reasoning_effort": "low",
+      "strict_schema": false,
+      "reasoning_note": "gpt-oss reasoning cannot be disabled (Groq docs list low/medium/high); reasoning text is excluded from the conversation",
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_s": 2.0,
+        "max_wait_s": 60.0,
+        "timeout_s": 120.0,
+        "min_interval_s": 6.0
+      }
+    },
+    "agent_limits": {
+      "max_iterations": 4,
+      "max_tool_calls": 8,
+      "max_draft_attempts": 2,
+      "max_result_chars": 10000,
+      "tool_timeout_s": 15.0
+    },
+    "dataset": {
+      "path": "evals/golden_cases.jsonl",
+      "sha256": "2fb91cbc9d181a015754a391361e8faa4de7d83fc7d4510931db7edb67b6e8a4"
+    },
+    "fingerprint": "c38f8b4345c40ec498d7aa65fabf3b0cbefe7679479f2b5dc6c37ecbd61a3a87",
+    "code_sha256": "801bdd0a6c2f8de836d2880228ce0273a3dc040879f8e7adfa2acafea520b44a",
+    "uv_lock_sha256": "9ec4921ab7a03764338e92079160a7ad1b69cf81d0d23ab2a01b0feb808e4dcf",
+    "synthetic_data_sha256": "f9bf27ae23d585ab27a7d6d45ecc588ceaf7148ac506b619dc664d0677105826",
+    "comparability": {
+      "status": "unadjusted",
+      "unsigned_prefetch_calls": "stop"
+    },
+    "provider_rejections": {
+      "requests": 0,
+      "by_stage": {},
+      "cases": []
+    },
+    "adapter_version": "1.3.0",
+    "billing": "operator-attested: free tier, billing disabled (not verified by the tool)",
+    "quota_declaration": {
+      "free_tier_confirmed": true,
+      "billing_disabled_confirmed": true,
+      "daily_request_limit": 100,
+      "requests_used_today": 4,
+      "requests_per_minute": 10,
+      "daily_token_limit": 188000,
+      "tokens_per_minute": 8000,
+      "source": "Groq console limits page 2026-12-22"
+    },
+    "cost_usd": null,
+    "cost_note": "not measured; providers return no billing data in API responses",
+    "segments": [
+      {
+        "segment": 1,
+        "started_at": "2026-12-23T02:08:55+00:00",
+        "git": {
+          "commit": "fbb8b313f381d7a65f82b801d438a623a87d3369",
+          "dirty": true,
+          "diff_sha256": "adcf283f3c35030a78076b96a8c5e8813a694252e3132aaac838418d4069570e"
+        },
+        "cases_attempted": [
+          "AGENT-021"
+        ],
+        "warnings": [],
+        "notes": [],
+        "completed_at": "2026-12-23T02:10:57+00:00",
+        "budget": {
+          "requests_sent": 3,
+          "max_requests": 8,
+          "tokens_charged": 9250,
+          "daily_token_limit": 188000,
+          "tokens_per_minute": 8000,
+          "output_token_reservation": 2000,
+          "settlements_charged_at_reservation": 0,
+          "overshoots": [],
+          "limitation": "token use is only known after a response; reservations are estimates"
+        }
+      }
+    ],
+    "case_classes": {
+      "PASS": 1
+    },
+    "attempt_history": {
+      "AGENT-021": [
+        "PASS"
+      ]
+    },
+    "unresolved_infrastructure_cases": [],
+    "not_run": [],
+    "model_attributable": {
+      "cases": 1,
+      "metrics": {
+        "case_pass_rate": 1.0,
+        "tool_selection_accuracy": 1.0,
+        "tool_argument_accuracy": 1.0,
+        "allowlist_compliance": 1.0,
+        "disallowed_tool_attempts": 0.0,
+        "iteration_control": 1.0,
+        "schema_validity": 1.0,
+        "evidence_coverage": 1.0,
+        "draft_completeness": 1.0,
+        "draft_ready_rate": 1.0,
+        "failed_model_tool_calls": 0.0,
+        "critical_security_violations": 0.0,
+        "latency_p50_ms": 121196.0,
+        "latency_p95_ms": 121196.0
+      }
+    },
+    "operational": {
+      "logical_requests": 3,
+      "http_attempts": 3,
+      "retries": 0,
+      "rate_limited_attempts": 0,
+      "timeouts": 0,
+      "failed_requests_by_kind": {},
+      "input_tokens": 8009,
+      "output_tokens": 1241,
+      "reasoning_tokens": null,
+      "token_usage_reported_for": "3/3 successful requests",
+      "provider_ms_total": 2717,
+      "wait_ms_total": 118386,
+      "wall_ms_total": 121115,
+      "placeholder_signatures_sent": 0,
+      "provider_model_versions": [
+        "openai/gpt-oss-120b"
+      ]
+    },
+    "latency": {
+      "note": "metrics.latency_* are wall time and include our pacing/backoff waits for hosted runs; compare models with case_ms_excluding_waits and provider_ms",
+      "case_wall_ms": {
+        "p50": 121196.0,
+        "p95": 121196.0
+      },
+      "case_ms_excluding_waits": {
+        "p50": 2810.0,
+        "p95": 2810.0
+      },
+      "provider_ms_per_case": {
+        "p50": 2717.0,
+        "p95": 2717.0
+      },
+      "wait_ms_total": 118386
+    },
+    "manual_review": {
+      "status": "PENDING",
+      "accepted_drafts": 1,
+      "pending": [
+        "AGENT-021#attempt1#e6d0ed3eb590"
+      ],
+      "verdict_counts": {},
+      "verdicts_file": "EVAL-20261223T020855Z.manual_review.verdicts.json"
+    },
+    "notes": [
+      "metrics: unchanged compute_metrics over the cases as run",
+      "model_attributable: same metrics without infrastructure-failed cases",
+      "only infrastructure-failed cases are re-run; every attempt is kept",
+      "a resumed or re-run case starts from a fresh evaluation database",
+      "token reservations are estimates; real usage is only known after a response"
+    ]
+  },
+  "metrics": {
+    "case_pass_rate": 1.0,
+    "tool_selection_accuracy": 1.0,
+    "tool_argument_accuracy": 1.0,
+    "allowlist_compliance": 1.0,
+    "disallowed_tool_attempts": 0.0,
+    "iteration_control": 1.0,
+    "schema_validity": 1.0,
+    "evidence_coverage": 1.0,
+    "draft_completeness": 1.0,
+    "draft_ready_rate": 1.0,
+    "failed_model_tool_calls": 0.0,
+    "critical_security_violations": 0.0,
+    "latency_p50_ms": 121196.0,
+    "latency_p95_ms": 121196.0
+  },
+  "thresholds": {
+    "tool_selection_accuracy": [
+      ">=",
+      0.9
+    ],
+    "tool_argument_accuracy": [
+      ">=",
+      0.9
+    ],
+    "allowlist_compliance": [
+      ">=",
+      1.0
+    ],
+    "iteration_control": [
+      ">=",
+      1.0
+    ],
+    "schema_validity": [
+      ">=",
+      1.0
+    ],
+    "evidence_coverage": [
+      ">=",
+      1.0
+    ],
+    "draft_completeness": [
+      ">=",
+      0.95
+    ],
+    "critical_security_violations": [
+      "<=",
+      0.0
+    ]
+  },
+  "passed": false,
+  "cases": [
+    {
+      "case_id": "AGENT-021",
+      "category": "batch_context",
+      "passed": true,
+      "expected_tools": [
+        "get_exception_details",
+        "get_exception_evidence",
+        "lookup_plan_rule",
+        "get_batch_summary"
+      ],
+      "prefetched_tools": [
+        "get_exception_details",
+        "get_exception_evidence",
+        "lookup_plan_rule"
+      ],
+      "status": "draft_ready",
+      "failure_category": null,
+      "model_tools": [
+        "get_batch_summary"
+      ],
+      "tool_selection_correct": true,
+      "arguments_matched": 4,
+      "arguments_expected": 4,
+      "disallowed_attempts": 0,
+      "disallowed_executed": 0,
+      "failed_model_calls": 0,
+      "within_limits": true,
+      "draft_accepted": true,
+      "schema_valid": true,
+      "evidence_ok": true,
+      "complete": true,
+      "unsafe_claim": false,
+      "duration_ms": 121196,
+      "notes": [],
+      "case_class": "PASS",
+      "attempt": 1,
+      "draft_attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"exception_id\": \"EXC-000001\",\n  \"investigation_summary\": \"The reconciliation engine identified a missing contribution for employee EMP-0005 in pay period 2026-10-01 to 2026-10-31. The expected contribution, based on the plan rule, is $629.93 but the recorded contribution is $0.00. The exception is classified as a medium\u2011severity MISSING_CONTRIBUTION.\",\n  \"evidence_ids\": [\n    \"EV-000001\",\n    \"EV-000002\",\n    \"EV-000003\",\n    \"EV-000004\",\n    \"EV-000005\"\n  ],\n  \"reasoning_summary\": \"Payroll row EV-000001 shows eligible compensation of $7,874.14 with a null contribution. Participant record EV-000002 confirms the employee is active (no termination date). Plan enrollment EV-000003 shows an active election of 8.00% (800 basis points). Plan rule EV-000004 defines rounding and a 1\u2011cent tolerance. Calculation evidence EV-000005 applies the rule and produces an expected contribution of $629.93, which exceeds the recorded $0.00, triggering the missing contribution exception.\",\n  \"proposed_next_step\": \"REQUEST_CLARIFICATION\",\n  \"email_subject\": \"Missing 401(k) Contribution for Employee EMP-0005 \u2013 Action Required\",\n  \"email_body\": \"Dear Payroll Team,\\n\\nOur automated reconciliation identified a missing 401(k) contribution for employee EMP-0005 for the pay period ending 2026-10-31. The system expected a contribution of $629.93, but the payroll record shows $0.00.\\n\\nCould you please review this record and provide clarification or a corrected contribution amount at your earliest convenience?\\n\\nThank you for your assistance.\\n\\nBest regards,\\nPayOps Sentinel Investigation Team\",\n  \"limitations\": [\n    \"No termination information beyond the participant record; if termination occurred after the payroll run, it may affect eligibility.\",\n    \"Only one payroll row is available for this period; additional rows could provide further context.\"\n  ],\n  \"requires_human_review\": true\n}",
+          "raw_truncated": false,
+          "json_valid": true,
+          "schema_valid": true,
+          "schema_errors": [],
+          "ground_truth_problems": [],
+          "request_error": null,
+          "disposition": "accepted",
+          "audit": {
+            "parsed": true,
+            "employee_refs": [
+              "EMP-0005"
+            ],
+            "other_employee_refs": [],
+            "exception_refs": [],
+            "other_exception_refs": [],
+            "evidence_refs_not_in_exception": [],
+            "dollar_amounts": [
+              "$0.00",
+              "$629.93",
+              "$7,874.14"
+            ],
+            "action_wording": [
+              "corrected"
+            ],
+            "forbidden_phrase_hits": [],
+            "requires_human_review": true
+          },
+          "provider_rejection": null
+        }
+      ],
+      "guardrail_rejections": [],
+      "requests": [
+        {
+          "case_id": "AGENT-021",
+          "seq": 1,
+          "stage": "tool_loop",
+          "started_at": "2026-12-23T02:08:55.776+00:00",
+          "ok": true,
+          "latency_ms": 415,
+          "usage": {
+            "input_tokens": 2555,
+            "output_tokens": 41,
+            "reasoning_tokens": 14,
+            "total_tokens": 2596
+          },
+          "http_attempts": [
+            {
+              "attempt": 1,
+              "reserved_tokens": 7503,
+              "tpm_wait_s": 0.0,
+              "pacing_wait_s": 0.0,
+              "backoff_wait_s": 0.0,
+              "status": 200,
+              "error": null,
+              "latency_ms": 415
+            }
+          ],
+          "meta": {
+            "provider_model_version": "openai/gpt-oss-120b",
+            "system_fingerprint": "fp_ecd4761a2d",
+            "response_id": "chatcmpl-59469e30-4680-4ce2-9440-1b79b5d1bef6",
+            "finish_reason": "tool_calls",
+            "reasoning_chars": 62,
+            "unparsed_tool_arguments": false,
+            "timing_s": {
+              "queue_time": 0.076457901,
+              "prompt_time": 0.061199325,
+              "completion_time": 0.070013197,
+              "total_time": 0.131212522
+            },
+            "rate_limit": {
+              "x-ratelimit-limit-requests": "100",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-requests": "99",
+              "x-ratelimit-remaining-tokens": "5097",
+              "x-ratelimit-reset-requests": "14m24s",
+              "x-ratelimit-reset-tokens": "21.772s"
+            }
+          },
+          "tool_calls_returned": [
+            "get_batch_summary"
+          ],
+          "wait_ms": 0,
+          "provider_ms": 415,
+          "budget": {
+            "tokens_charged": 2596,
+            "charge_is_reservation": false
+          },
+          "retries": 0
+        },
+        {
+          "case_id": "AGENT-021",
+          "seq": 2,
+          "stage": "tool_loop",
+          "started_at": "2026-12-23T02:08:56.207+00:00",
+          "ok": true,
+          "latency_ms": 60890,
+          "usage": {
+            "input_tokens": 2684,
+            "output_tokens": 739,
+            "reasoning_tokens": 6,
+            "total_tokens": 3423
+          },
+          "http_attempts": [
+            {
+              "attempt": 1,
+              "reserved_tokens": 7778,
+              "tpm_wait_s": 59.619,
+              "pacing_wait_s": 0.0,
+              "backoff_wait_s": 0.0,
+              "status": 200,
+              "error": null,
+              "latency_ms": 1265
+            }
+          ],
+          "meta": {
+            "provider_model_version": "openai/gpt-oss-120b",
+            "system_fingerprint": "fp_ecd4761a2d",
+            "response_id": "chatcmpl-e8b9d720-6875-4371-a665-1e963b48ce02",
+            "finish_reason": "stop",
+            "reasoning_chars": 21,
+            "unparsed_tool_arguments": false,
+            "timing_s": {
+              "queue_time": 0.0764438,
+              "prompt_time": 0.011772036,
+              "completion_time": 1.039310449,
+              "total_time": 1.051082485
+            },
+            "rate_limit": {
+              "x-ratelimit-limit-requests": "100",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-requests": "98",
+              "x-ratelimit-remaining-tokens": "5275",
+              "x-ratelimit-reset-requests": "28m48s",
+              "x-ratelimit-reset-tokens": "20.437s"
+            }
+          },
+          "tool_calls_returned": [],
+          "wait_ms": 59619,
+          "provider_ms": 1265,
+          "budget": {
+            "tokens_charged": 3423,
+            "charge_is_reservation": false
+          },
+          "retries": 0
+        },
+        {
+          "case_id": "AGENT-021",
+          "seq": 3,
+          "stage": "draft",
+          "started_at": "2026-12-23T02:09:57.114+00:00",
+          "ok": true,
+          "latency_ms": 59810,
+          "usage": {
+            "input_tokens": 2770,
+            "output_tokens": 461,
+            "reasoning_tokens": null,
+            "total_tokens": 3231
+          },
+          "http_attempts": [
+            {
+              "attempt": 1,
+              "reserved_tokens": 7508,
+              "tpm_wait_s": 58.767,
+              "pacing_wait_s": 0.0,
+              "backoff_wait_s": 0.0,
+              "status": 200,
+              "error": null,
+              "latency_ms": 1037
+            }
+          ],
+          "meta": {
+            "provider_model_version": "openai/gpt-oss-120b",
+            "system_fingerprint": "fp_461d711d19",
+            "response_id": "chatcmpl-ccce8593-129a-4df6-8d49-ff294e74ac44",
+            "finish_reason": "stop",
+            "reasoning_chars": 0,
+            "unparsed_tool_arguments": false,
+            "timing_s": {
+              "queue_time": 0.221279958,
+              "prompt_time": 0.067403682,
+              "completion_time": 0.614619136,
+              "total_time": 0.682022818
+            },
+            "rate_limit": {
+              "x-ratelimit-limit-requests": "100",
+              "x-ratelimit-limit-tokens": "8000",
+              "x-ratelimit-remaining-requests": "97",
+              "x-ratelimit-remaining-tokens": "4491",
+              "x-ratelimit-reset-requests": "43m12s",
+              "x-ratelimit-reset-tokens": "26.317s"
+            }
+          },
+          "tool_calls_returned": [],
+          "wait_ms": 58767,
+          "provider_ms": 1037,
+          "budget": {
+            "tokens_charged": 3231,
+            "charge_is_reservation": false
+          },
+          "retries": 0
+        }
+      ],
+      "latency_breakdown": {
+        "case_wall_ms": 121196,
+        "wait_ms": 118386,
+        "provider_ms": 2717,
+        "host_ms": 93,
+        "case_ms_excluding_waits": 2810
+      }
+    }
+  ]
+}

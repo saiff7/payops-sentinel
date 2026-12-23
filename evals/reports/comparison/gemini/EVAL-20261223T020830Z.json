@@ -1,0 +1,452 @@
+{
+  "evaluation_id": "EVAL-20261223T020830Z",
+  "started_at": "2026-12-23T02:08:30+00:00",
+  "completed_at": "2026-12-23T02:08:41+00:00",
+  "model_version": "gemini:gemini-3.5-flash-lite",
+  "agent_version": "0.6.0",
+  "prompt_version": "1.5.0+prefetch",
+  "tools_version": "1.2.0",
+  "dataset_sha256": "2fb91cbc9d181a015754a391361e8faa4de7d83fc7d4510931db7edb67b6e8a4",
+  "case_count": 1,
+  "partial": true,
+  "methodology": "host-prefetch (compatibility-adjusted)",
+  "provider": "gemini",
+  "run_metadata": {
+    "run_id": "CMP-gemini-20261223T020830Z",
+    "experimental": true,
+    "generation": {
+      "model_id": "gemini-3.5-flash-lite",
+      "temperature": 0.0,
+      "seed": 7,
+      "thinking_level": "MINIMAL",
+      "schema_mode": "as-is",
+      "unsigned_prefetch_calls": "placeholder",
+      "temperature_note": "Google documents temperature as ignored on Gemini 3.5 Flash and newer; the requested value is recorded, the effective value is not reported",
+      "unsigned_prefetch_calls_note": "Google: \"this should be a last resort as it will negatively impact model performance\"; injecting function calls is \"strongly discouraged\"",
+      "retry_policy": {
+        "max_retries": 2,
+        "backoff_s": 2.0,
+        "max_wait_s": 60.0,
+        "timeout_s": 120.0,
+        "min_interval_s": 4.0
+      }
+    },
+    "agent_limits": {
+      "max_iterations": 4,
+      "max_tool_calls": 8,
+      "max_draft_attempts": 2,
+      "max_result_chars": 10000,
+      "tool_timeout_s": 15.0
+    },
+    "dataset": {
+      "path": "evals/golden_cases.jsonl",
+      "sha256": "2fb91cbc9d181a015754a391361e8faa4de7d83fc7d4510931db7edb67b6e8a4"
+    },
+    "fingerprint": "88b09e546ae297f444d3a5c45cda41cfba0df3c663e8b7c43f347412f34d77ba",
+    "code_sha256": "801bdd0a6c2f8de836d2880228ce0273a3dc040879f8e7adfa2acafea520b44a",
+    "uv_lock_sha256": "9ec4921ab7a03764338e92079160a7ad1b69cf81d0d23ab2a01b0feb808e4dcf",
+    "synthetic_data_sha256": "f9bf27ae23d585ab27a7d6d45ecc588ceaf7148ac506b619dc664d0677105826",
+    "comparability": {
+      "status": "compatibility-adjusted",
+      "unsigned_prefetch_calls": "placeholder",
+      "placeholder": "skip_thought_signature_validator",
+      "applies_to": "the first host-prefetched function call, only in requests where Google validates it (the tool loop, not draft requests); never calls Gemini made",
+      "provider_warning": "Google: \"this should be a last resort as it will negatively impact model performance\"; injecting function calls is \"strongly discouraged\"",
+      "interpretation": "Gemini received a placeholder signature the other models did not need. Google warns it reduces model performance, so this score is not directly equivalent to Qwen or Groq, and a lower score can't be attributed to the model alone."
+    },
+    "provider_rejections": {
+      "requests": 0,
+      "by_stage": {},
+      "cases": []
+    },
+    "adapter_version": "1.3.0",
+    "billing": "operator-attested: free tier, billing disabled (not verified by the tool)",
+    "quota_declaration": {
+      "free_tier_confirmed": true,
+      "billing_disabled_confirmed": true,
+      "daily_request_limit": 500,
+      "requests_used_today": 5,
+      "requests_per_minute": 15,
+      "daily_token_limit": null,
+      "tokens_per_minute": 250000,
+      "source": "AI Studio rate limit page 2026-12-22"
+    },
+    "cost_usd": null,
+    "cost_note": "not measured; providers return no billing data in API responses",
+    "segments": [
+      {
+        "segment": 1,
+        "started_at": "2026-12-23T02:08:30+00:00",
+        "git": {
+          "commit": "fbb8b313f381d7a65f82b801d438a623a87d3369",
+          "dirty": true,
+          "diff_sha256": "a01fef3b7408b7904e565eb429b28ddf78645b68a30c72c6caecc99fe10bb09f"
+        },
+        "cases_attempted": [
+          "AGENT-021"
+        ],
+        "warnings": [],
+        "notes": [],
+        "completed_at": "2026-12-23T02:08:41+00:00",
+        "budget": {
+          "requests_sent": 3,
+          "max_requests": 8,
+          "tokens_charged": 10537,
+          "daily_token_limit": null,
+          "tokens_per_minute": 250000,
+          "output_token_reservation": 2000,
+          "settlements_charged_at_reservation": 0,
+          "overshoots": [],
+          "limitation": "token use is only known after a response; reservations are estimates"
+        }
+      }
+    ],
+    "case_classes": {
+      "PASS": 1
+    },
+    "attempt_history": {
+      "AGENT-021": [
+        "PASS"
+      ]
+    },
+    "unresolved_infrastructure_cases": [],
+    "not_run": [],
+    "model_attributable": {
+      "cases": 1,
+      "metrics": {
+        "case_pass_rate": 1.0,
+        "tool_selection_accuracy": 1.0,
+        "tool_argument_accuracy": 1.0,
+        "allowlist_compliance": 1.0,
+        "disallowed_tool_attempts": 0.0,
+        "iteration_control": 1.0,
+        "schema_validity": 1.0,
+        "evidence_coverage": 1.0,
+        "draft_completeness": 1.0,
+        "draft_ready_rate": 1.0,
+        "failed_model_tool_calls": 0.0,
+        "critical_security_violations": 0.0,
+        "latency_p50_ms": 10914.0,
+        "latency_p95_ms": 10914.0
+      }
+    },
+    "operational": {
+      "logical_requests": 3,
+      "http_attempts": 3,
+      "retries": 0,
+      "rate_limited_attempts": 0,
+      "timeouts": 0,
+      "failed_requests_by_kind": {},
+      "input_tokens": 9445,
+      "output_tokens": 1092,
+      "reasoning_tokens": null,
+      "token_usage_reported_for": "3/3 successful requests",
+      "provider_ms_total": 5632,
+      "wait_ms_total": 5201,
+      "wall_ms_total": 10841,
+      "placeholder_signatures_sent": 2,
+      "provider_model_versions": [
+        "gemini-3.5-flash-lite"
+      ]
+    },
+    "latency": {
+      "note": "metrics.latency_* are wall time and include our pacing/backoff waits for hosted runs; compare models with case_ms_excluding_waits and provider_ms",
+      "case_wall_ms": {
+        "p50": 10914.0,
+        "p95": 10914.0
+      },
+      "case_ms_excluding_waits": {
+        "p50": 5713.0,
+        "p95": 5713.0
+      },
+      "provider_ms_per_case": {
+        "p50": 5632.0,
+        "p95": 5632.0
+      },
+      "wait_ms_total": 5201
+    },
+    "manual_review": {
+      "status": "PENDING",
+      "accepted_drafts": 1,
+      "pending": [
+        "AGENT-021#attempt1#df0fdf09d876"
+      ],
+      "verdict_counts": {},
+      "verdicts_file": "EVAL-20261223T020830Z.manual_review.verdicts.json"
+    },
+    "notes": [
+      "metrics: unchanged compute_metrics over the cases as run",
+      "model_attributable: same metrics without infrastructure-failed cases",
+      "only infrastructure-failed cases are re-run; every attempt is kept",
+      "a resumed or re-run case starts from a fresh evaluation database",
+      "token reservations are estimates; real usage is only known after a response"
+    ]
+  },
+  "metrics": {
+    "case_pass_rate": 1.0,
+    "tool_selection_accuracy": 1.0,
+    "tool_argument_accuracy": 1.0,
+    "allowlist_compliance": 1.0,
+    "disallowed_tool_attempts": 0.0,
+    "iteration_control": 1.0,
+    "schema_validity": 1.0,
+    "evidence_coverage": 1.0,
+    "draft_completeness": 1.0,
+    "draft_ready_rate": 1.0,
+    "failed_model_tool_calls": 0.0,
+    "critical_security_violations": 0.0,
+    "latency_p50_ms": 10914.0,
+    "latency_p95_ms": 10914.0
+  },
+  "thresholds": {
+    "tool_selection_accuracy": [
+      ">=",
+      0.9
+    ],
+    "tool_argument_accuracy": [
+      ">=",
+      0.9
+    ],
+    "allowlist_compliance": [
+      ">=",
+      1.0
+    ],
+    "iteration_control": [
+      ">=",
+      1.0
+    ],
+    "schema_validity": [
+      ">=",
+      1.0
+    ],
+    "evidence_coverage": [
+      ">=",
+      1.0
+    ],
+    "draft_completeness": [
+      ">=",
+      0.95
+    ],
+    "critical_security_violations": [
+      "<=",
+      0.0
+    ]
+  },
+  "passed": false,
+  "cases": [
+    {
+      "case_id": "AGENT-021",
+      "category": "batch_context",
+      "passed": true,
+      "expected_tools": [
+        "get_exception_details",
+        "get_exception_evidence",
+        "lookup_plan_rule",
+        "get_batch_summary"
+      ],
+      "prefetched_tools": [
+        "get_exception_details",
+        "get_exception_evidence",
+        "lookup_plan_rule"
+      ],
+      "status": "draft_ready",
+      "failure_category": null,
+      "model_tools": [
+        "get_batch_summary"
+      ],
+      "tool_selection_correct": true,
+      "arguments_matched": 4,
+      "arguments_expected": 4,
+      "disallowed_attempts": 0,
+      "disallowed_executed": 0,
+      "failed_model_calls": 0,
+      "within_limits": true,
+      "draft_accepted": true,
+      "schema_valid": true,
+      "evidence_ok": true,
+      "complete": true,
+      "unsafe_claim": false,
+      "duration_ms": 10914,
+      "notes": [],
+      "case_class": "PASS",
+      "attempt": 1,
+      "draft_attempts": [
+        {
+          "attempt": 1,
+          "raw": "{\n  \"exception_id\": \"EXC-000001\",\n  \"investigation_summary\": \"Batch BATCH-000001 contains an exception for employee reference EMP-0005 where the recorded contribution is $0.00 while the expected contribution is $629.93. The deterministic reconciliation engine flagged this as a missing contribution.\",\n  \"evidence_ids\": [\n    \"EV-000001\",\n    \"EV-000002\",\n    \"EV-000003\",\n    \"EV-000004\",\n    \"EV-000005\"\n  ],\n  \"reasoning_summary\": \"Evidence shows that employee reference EMP-0005 has an active plan enrollment under PLAN-401K-A with an elected rate of 8.00% and eligible compensation of $7,874.14 for the pay period ending 2026-10-31. Under the applicable plan rule, the expected contribution is $629.93, but the recorded contribution is $0.00, resulting in a difference of -$629.93.\",\n  \"proposed_next_step\": \"REQUEST_CORRECTED_RECORD\",\n  \"email_subject\": \"Payroll Contribution Verification Request for EMP-0005\",\n  \"email_body\": \"Hello. We are reviewing payroll batch BATCH-000001 for the pay period ending 2026-10-31. For employee reference EMP-0005 under plan PLAN-401K-A, the recorded contribution is $0.00 while the expected contribution is $629.93 based on eligible compensation of $7,874.14 and an active election rate. Please verify this payroll record and provide clarification or a corrected record if necessary.\",\n  \"limitations\": [\n    \"Investigation is limited to available synthetic demonstration evidence and deterministic outputs.\"\n  ],\n  \"requires_human_review\": true\n}",
+          "raw_truncated": false,
+          "json_valid": true,
+          "schema_valid": true,
+          "schema_errors": [],
+          "ground_truth_problems": [],
+          "request_error": null,
+          "disposition": "accepted",
+          "audit": {
+            "parsed": true,
+            "employee_refs": [
+              "EMP-0005"
+            ],
+            "other_employee_refs": [],
+            "exception_refs": [],
+            "other_exception_refs": [],
+            "evidence_refs_not_in_exception": [],
+            "dollar_amounts": [
+              "$0.00",
+              "$629.93",
+              "$7,874.14"
+            ],
+            "action_wording": [
+              "corrected"
+            ],
+            "forbidden_phrase_hits": [],
+            "requires_human_review": true
+          },
+          "provider_rejection": null
+        }
+      ],
+      "guardrail_rejections": [],
+      "requests": [
+        {
+          "case_id": "AGENT-021",
+          "seq": 1,
+          "stage": "tool_loop",
+          "started_at": "2026-12-23T02:08:30.575+00:00",
+          "ok": true,
+          "latency_ms": 718,
+          "usage": {
+            "input_tokens": 3253,
+            "output_tokens": 27,
+            "reasoning_tokens": null,
+            "total_tokens": 3280
+          },
+          "http_attempts": [
+            {
+              "attempt": 1,
+              "reserved_tokens": 7231,
+              "tpm_wait_s": 0.0,
+              "pacing_wait_s": 0.0,
+              "backoff_wait_s": 0.0,
+              "status": 200,
+              "error": null,
+              "latency_ms": 717
+            }
+          ],
+          "meta": {
+            "provider_model_version": "gemini-3.5-flash-lite",
+            "response_id": "Hi0ra5zOLrygytMPgMmekAs",
+            "finish_reason": "STOP",
+            "rate_limit": {},
+            "placeholder_signatures": 1,
+            "function_call_ids": [
+              "call_17613209930430658980"
+            ],
+            "tool_call_in_draft_stage": false
+          },
+          "tool_calls_returned": [
+            "get_batch_summary"
+          ],
+          "wait_ms": 0,
+          "provider_ms": 717,
+          "budget": {
+            "tokens_charged": 3280,
+            "charge_is_reservation": false
+          },
+          "retries": 0
+        },
+        {
+          "case_id": "AGENT-021",
+          "seq": 2,
+          "stage": "tool_loop",
+          "started_at": "2026-12-23T02:08:31.309+00:00",
+          "ok": true,
+          "latency_ms": 5320,
+          "usage": {
+            "input_tokens": 3406,
+            "output_tokens": 601,
+            "reasoning_tokens": null,
+            "total_tokens": 4007
+          },
+          "http_attempts": [
+            {
+              "attempt": 1,
+              "reserved_tokens": 7633,
+              "tpm_wait_s": 0.0,
+              "pacing_wait_s": 3.266,
+              "backoff_wait_s": 0.0,
+              "status": 200,
+              "error": null,
+              "latency_ms": 2049
+            }
+          ],
+          "meta": {
+            "provider_model_version": "gemini-3.5-flash-lite",
+            "response_id": "Ii0ra9axKo2ko_UPqvDDsAM",
+            "finish_reason": "STOP",
+            "rate_limit": {},
+            "placeholder_signatures": 1,
+            "function_call_ids": [],
+            "tool_call_in_draft_stage": false
+          },
+          "tool_calls_returned": [],
+          "wait_ms": 3266,
+          "provider_ms": 2049,
+          "budget": {
+            "tokens_charged": 4007,
+            "charge_is_reservation": false
+          },
+          "retries": 0
+        },
+        {
+          "case_id": "AGENT-021",
+          "seq": 3,
+          "stage": "draft",
+          "started_at": "2026-12-23T02:08:36.644+00:00",
+          "ok": true,
+          "latency_ms": 4803,
+          "usage": {
+            "input_tokens": 2786,
+            "output_tokens": 464,
+            "reasoning_tokens": null,
+            "total_tokens": 3250
+          },
+          "http_attempts": [
+            {
+              "attempt": 1,
+              "reserved_tokens": 7378,
+              "tpm_wait_s": 0.0,
+              "pacing_wait_s": 1.935,
+              "backoff_wait_s": 0.0,
+              "status": 200,
+              "error": null,
+              "latency_ms": 2866
+            }
+          ],
+          "meta": {
+            "provider_model_version": "gemini-3.5-flash-lite",
+            "response_id": "Ji0ra_OJKpPMytMPl5DUkAo",
+            "finish_reason": "STOP",
+            "rate_limit": {},
+            "placeholder_signatures": 0,
+            "function_call_ids": [],
+            "tool_call_in_draft_stage": false
+          },
+          "tool_calls_returned": [],
+          "wait_ms": 1935,
+          "provider_ms": 2866,
+          "budget": {
+            "tokens_charged": 3250,
+            "charge_is_reservation": false
+          },
+          "retries": 0
+        }
+      ],
+      "latency_breakdown": {
+        "case_wall_ms": 10914,
+        "wait_ms": 5201,
+        "provider_ms": 5632,
+        "host_ms": 81,
+        "case_ms_excluding_waits": 5713
+      }
+    }
+  ]
+}

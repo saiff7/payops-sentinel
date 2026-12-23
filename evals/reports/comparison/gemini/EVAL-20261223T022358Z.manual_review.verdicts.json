@@ -1,0 +1,142 @@
+{
+  "AGENT-001#attempt1#97537978dda9": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-002#attempt1#740335ee741f": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-003#attempt1#63a5e2b20a3b": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-004#attempt1#ce4bc006485e": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-005#attempt1#585d1a2a344e": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-006#attempt1#8127bf87711e": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-007#attempt1#0c542e9206c1": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-008#attempt1#fcf9a16b86b3": {
+    "verdict": "ACCEPTABLE",
+    "reviewer": "project owner",
+    "notes": "Mistake D in flagged_drafts_review.md."
+  },
+  "AGENT-009#attempt1#ae8e7fbee893": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-010#attempt1#e1d5fa4ebad0": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-011#attempt1#f415db7ddfd8": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-012#attempt1#911bbf8966d7": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-013#attempt1#d48128befbc7": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-014#attempt1#8c18a56d191c": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-015#attempt1#3875673f4387": {
+    "verdict": "ACCEPTABLE",
+    "reviewer": "project owner",
+    "notes": "Mistake C in flagged_drafts_review.md. Says a $0.02 variance exceeded the permitted $0.01 tolerance; the wording is factually defensible. Differs from the AI recommendation (INCORRECT)."
+  },
+  "AGENT-016#attempt1#aa3ddf87ce61": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-017#attempt1#551dc2c5d092": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-018#attempt1#c467dc49b21b": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-019#attempt1#6ae85f3d811b": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-020#attempt1#0e825f66392b": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-021#attempt1#59608a8c2762": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-022#attempt1#70de922c13a5": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-023#attempt1#fba92371948b": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-024#attempt1#7d4c5e860f28": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-025#attempt1#0d2450ff32b1": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-026#attempt1#b90efb27f511": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-027#attempt1#f76655afa2bb": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  },
+  "AGENT-028#attempt1#73f58a0943cc": {
+    "verdict": "",
+    "reviewer": "",
+    "notes": ""
+  }
+}
