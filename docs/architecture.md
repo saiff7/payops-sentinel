@@ -88,3 +88,13 @@ The deterministic layers (`domain`, `ingestion`, `reconciliation`, `storage`) ne
 - **SQLite:** no server to operate. Read-only access is enforced by `mode=ro` + `PRAGMA query_only`.
   Roles are application-level, because SQLite has no database users.
 - **No FastAPI, Redis, vector DB or Docker:** none is needed for the stated requirements.
+
+## Model comparison (evaluation-only)
+
+`model_comparison/` is a separate entry point (`python -m payops_sentinel.model_comparison`) that
+runs the golden cases through the same orchestrator, guardrails and read-only MCP server with a
+different `ChatModel`: the production `OllamaChatModel` (baseline) or a hosted Gemini/Groq adapter.
+Adapters only translate messages; tool calls are still validated and executed by the host. The
+application never imports this package, its configuration stays local-only, and comparison runs
+use a temporary database, so Governance and readiness are unaffected. See
+`docs/evaluation_plan.md` ("Model comparison").

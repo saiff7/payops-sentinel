@@ -29,6 +29,9 @@ class ToolCallRequest:
 class ModelReply:
     content: str
     tool_calls: tuple[ToolCallRequest, ...] = field(default_factory=tuple)
+    # Optional, provider-reported measurements (None = not reported). Never used for decisions.
+    usage: dict[str, int | None] | None = None
+    meta: dict[str, Any] | None = None
 
 
 class ChatModel(Protocol):
@@ -86,4 +89,16 @@ class OllamaChatModel:
             ToolCallRequest(name=c.function.name, arguments=dict(c.function.arguments or {}))
             for c in (message.tool_calls or [])
         )
-        return ModelReply(content=message.content or "", tool_calls=calls)
+        return ModelReply(
+            content=message.content or "",
+            tool_calls=calls,
+            usage={
+                "input_tokens": _int_or_none(getattr(response, "prompt_eval_count", None)),
+                "output_tokens": _int_or_none(getattr(response, "eval_count", None)),
+                "reasoning_tokens": None,
+            },
+        )
+
+
+def _int_or_none(value: Any) -> int | None:
+    return value if isinstance(value, int) and not isinstance(value, bool) else None

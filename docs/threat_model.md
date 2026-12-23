@@ -35,6 +35,10 @@ approved communications, the agent configuration (model, prompt, tool allowlist)
 | T12 | Resource exhaustion by the agent | Turn, call, result-size and timeout limits | `agent/test_orchestrator.py` |
 | T13 | Secrets leak into the MCP subprocess | The SDK passes only HOME, LOGNAME, PATH, SHELL and USER; we add nothing; no credentials exist | review of `server_parameters()` |
 | T14 | Sensitive values in logs or telemetry | Tool events hold identifiers only; no prompts or amounts are logged | `security/test_redaction.py` |
+| T15 | Synthetic evaluation data sent to a hosted provider (model comparison only) | Separate entry point, never imported by the app (AST test); `--allow-hosted` + key in the environment; only the committed golden dataset and `data/synthetic/`; raw CSVs never sent (only MCP tool results); fixed https base URLs, no redirects | `model_comparison/test_isolation.py`, `test_runner.py` |
+| T16 | API key leaks into reports, transcripts or logs, including through a provider error that quotes it | Key only in request headers, which are never recorded; provider errors redacted before truncation and storage, and every output redacted again (exact key, then key-shaped text); `.env*` and transcripts git-ignored | `model_comparison/test_key_redaction.py`, `test_runner.py`, `test_gemini_adapter.py` |
+| T17 | Unexpected cost on a hosted provider | Operator-attested free tier and disabled billing required; declared quota; hard cap on HTTP attempts (retries included) checked before every send; token cap stops when usage is unreported | `model_comparison/test_runner.py`, `test_telemetry.py` |
+| T18 | Provider failure mistaken for model behaviour (or the reverse) | Typed provider errors; per-request records; case attribution with infrastructure classes excluded from model-attributable metrics; ambiguous errors kept `UNKNOWN_CAUSE` | `model_comparison/test_telemetry.py` |
 
 ## Residual risks (accepted for the demo; production actions)
 

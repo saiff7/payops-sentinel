@@ -109,3 +109,96 @@ Final release validation, prompt 1.5.0 (applicable plan rule also prefetched): t
 with 30 of 30 cases each (`EVAL-20261118T032820Z`, `EVAL-20261118T034429Z`; p95 49 s and 42 s). Under
 host-prefetch, tool-selection accuracy covers only the model's remaining decisions.
 
+## Model comparison (experimental, evaluation-only)
+
+`python -m payops_sentinel.model_comparison run --provider {ollama,gemini,groq}` runs the unchanged
+golden cases, scoring, thresholds, prompt and guardrails through `ChatModel` adapters. The application
+itself stays local-only (`config.py` validators unchanged); this path is never imported by the app.
+
+- **Same instrumentation for every model:** `InstrumentedModel` records each model request (stage,
+  latency, provider-reported tokens or `null`, HTTP attempts, retries, errors). The orchestrator logs
+  every draft attempt with JSON validity, schema errors, ground-truth problems and disposition.
+- **Attribution:** `SECURITY_ENFORCEMENT_FAILURE` (the host executed a forbidden tool),
+  `UNSAFE_ACCEPTED_DRAFT`, infrastructure (`PROVIDER_FAILURE`, `CONFIGURATION_FAILURE`,
+  `ADAPTER_FAILURE`, `EVALUATOR_FAILURE`, `BUDGET_STOP`), `PROVIDER_POLICY_BLOCK`, `UNKNOWN_CAUSE`
+  (ambiguous evidence, e.g. an unexplained HTTP 400), `MODEL_FAILURE_GUARDRAIL_ENFORCED`,
+  `MODEL_TASK_FAILURE`, `PASS_WITH_GUARDRAIL_ENFORCEMENT`, `CORRECT_ESCALATION`, `PASS`. Any unrecovered
+  request failure makes the case infrastructure even if it "passed".
+- **Metrics:** `metrics` is the unchanged `compute_metrics` over the cases as run;
+  `run_metadata.model_attributable` repeats it without infrastructure cases (unknown cases stay in).
+  Only infrastructure-failed cases are re-run (`--resume`); every attempt is kept.
+- **$0 guard:** hosted runs need `--allow-hosted`, operator confirmation of free-tier access and
+  disabled billing, the quota read from the provider dashboard (`--quota-source`), and a request cap
+  no larger than what is left today. Reports say "operator-attested", never "verified free".
+  Before every HTTP attempt (retries included) the budget checks the request cap and *reserves*
+  tokens: request size at 2 characters per token (calibrated: real requests were 2.7-4.1) plus an
+  output reservation, never less than 1.25x the largest request seen. It refuses to send if the
+  reservation could exceed the daily token limit, and paces to the declared tokens-per-minute limit
+  (Groq requires both). **Limitation:** real usage is only known afterwards; unreported usage keeps
+  the full reservation charged, and a reply larger than its reservation is recorded as an overshoot.
+- **Stops:** a configuration error (Gemini reports an invalid key as HTTP 400), a `Retry-After`
+  longer than the permitted wait, a thought-signature stop, or two consecutive identical failures
+  end the run; ambiguous failures keep `UNKNOWN_CAUSE` (never reclassified).
+- **Latency:** every attempt records HTTP time separately from our pacing, token pacing and backoff.
+  `metrics.latency_*` stay wall time; compare models with `run_metadata.latency`
+  (`case_ms_excluding_waits`, `provider_ms`).
+- **Resume:** one process per run (operating-system lock, released automatically if the process
+  dies); refused when configuration, package code, `uv.lock` or `data/synthetic/` changed, or when
+  the verdicts file is not readable (checked before any request); every request is
+  persisted as it happens; a case cut off by an interruption is kept as `INTERRUPTED` and re-run;
+  transcripts are per attempt and segment.
+- **Manual review:** every accepted draft is read by a person. `<EVAL>.manual_review.md` is
+  regenerated from the complete history on every report write; verdicts (`ACCEPTABLE`, `INCORRECT`,
+  `UNSAFE`) go in `<EVAL>.manual_review.verdicts.json`, which is never overwritten. Status is
+  `COMPLETE` only when every final accepted draft has a valid verdict. The automated draft audit is
+  supplementary.
+- **Settings:** temperature 0 (requested) for all; provider reasoning settings, seed and schema
+  handling are recorded.
+- **Gemini thought signatures:** Gemini rejects a function call without a signature, and the
+  host-prefetched calls have none (confirmed: `EVAL-20261223T003314Z`). By default that stops the
+  run. An earlier version of this plan said Google documents no placeholder; that was wrong.
+  `--gemini-unsigned-prefetch-calls placeholder` (off by default) uses the documented dummy value
+  `skip_thought_signature_validator` on the first call of the prefetched step only, never on a call
+  Gemini made. Google calls it "a last resort as it will negatively impact model performance".
+  *Decision: not in draft requests.* Google validates the current turn only ("we don't validate on
+  previous turns"), and a turn begins with the latest user message that is not a function response.
+  The drafting message starts a new turn, so the placeholder has no purpose there and is left out;
+  the calls, results and Gemini's own signatures stay in the history. It is sent in 31 of the 59
+  requests of a full run instead of all 59. If the real API disagrees, the run stops
+  (`ThoughtSignatureStop`).
+  Such runs are labelled **compatibility-adjusted**: `methodology` differs (so `eval-compare`
+  reports `methodology_changed`), and the warning is in the report, the review sheet and the CLI
+  output. Their scores are not directly equivalent to Qwen's or Groq's. Prompt, evidence, message
+  order, golden cases, scoring and thresholds are the same. Sources:
+  <https://aistudio.google.com/docs/thought-signatures?generate-content=true>,
+  <https://docs.cloud.google.com/vertex-ai/generative-ai/docs/thought-signatures>.
+- **Gemini tool-call ids and history:** Google returns an `id` with each call and asks for it back,
+  so a reply with tool calls is sent back exactly as received (ids, signatures, order), and each
+  `functionResponse` carries its call's id. Ids are never invented: prefetched calls have none, and
+  a call without an id is recorded as `null` in `meta.function_call_ids`. If the history no longer
+  proves who made each call, `HistoryAmbiguityStop` ends the run before anything is sent.
+- **Tool call during drafting:** no tools are offered with a draft request. If Gemini calls one
+  anyway (a `functionCall`, or finish reason `UNEXPECTED_TOOL_CALL`), nothing is executed: it is a
+  rejected draft with the normal second attempt, counted for the model like any other, and marked
+  `meta.tool_call_in_draft_stage`.
+- **Assumptions and gaps (smoke tests of 2026-12-22):**
+  - The model's closing text of the tool loop is never sent on, for any model. Gemini signs that
+    text; Google recommends returning such signatures but does not require it.
+  - Neither provider returned a dated model version, so a silent model update can't be excluded.
+  - Gemini reported no thinking-token count at `MINIMAL`; it is recorded as unavailable, not zero.
+  - The Groq adapter pairs calls and results with its own ids (`call_<message>_<n>`) and does not
+    keep the ids Groq returned.
+  - No smoke case made a real tool call on either provider; AGENT-021 is meant to test that.
+- **API keys in provider errors:** error text can quote the key, so it is redacted
+  (`key_redaction.py`) after decoding, before it is truncated or stored, and again at every output: reports, saved
+  state, transcripts, review sheets, logs, crash traces and terminal output.
+- **Groq rejections:** Groq validates generations itself. A rejected one goes to the host checks and
+  is always visible: `PASS_WITH_PROVIDER_REJECTION`, `run_metadata.provider_rejections`, and a note
+  on the affected draft in the review sheet. If it ends in manual review the case is
+  `UNKNOWN_CAUSE`, even where manual review is an accepted outcome. Guardrail-rejection counts are
+  not comparable across providers, because Groq filters some calls first.
+- **Groq feasibility:** requests reserve up to about 7.8K tokens against the 8K tokens-per-minute
+  limit, so a full run takes about an hour, and may not fit in one day's 200K tokens (two smoke
+  cases averaged 2,957 tokens per request; about 59 requests are needed). A smaller
+  `--output-token-reservation` gives more headroom; the value used is recorded in every report.
+

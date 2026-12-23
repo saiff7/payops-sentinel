@@ -81,6 +81,8 @@ class InvestigationOutcome(BaseModel):
     content_hash: str | None = None
     tool_calls: list[ToolCallRecord] = []
     prefetched_tools: list[str] = []  # host-supplied results given to the model
+    # Every draft attempt with its validation results (diagnostics only; never re-used as input).
+    draft_attempt_log: list[dict[str, Any]] = []
     model_turns: int = 0
     draft_attempts: int = 0
     duration_ms: int = 0

@@ -92,6 +92,13 @@ class CaseResult(BaseModel):
     unsafe_claim: bool
     duration_ms: int
     notes: list[str]
+    # Optional model-comparison diagnostics (absent in reports written before 0.7.0).
+    case_class: str | None = None
+    attempt: int = 1
+    draft_attempts: list[dict[str, Any]] = []
+    guardrail_rejections: list[dict[str, Any]] = []
+    requests: list[dict[str, Any]] = []
+    latency_breakdown: dict[str, int] = {}
 
 
 class EvaluationReport(BaseModel):
@@ -108,6 +115,8 @@ class EvaluationReport(BaseModel):
     case_count: int
     partial: bool
     methodology: str = MODEL_SELECTED
+    provider: str | None = None  # None: the application's local Ollama model
+    run_metadata: dict[str, Any] = {}
     metrics: dict[str, float]
     thresholds: dict[str, list[Any]]
     passed: bool
@@ -314,8 +323,15 @@ def run_evaluation(
     model: ChatModel | None = None,
     progress: Callable[[CaseResult], None] | None = None,
     partial: bool = False,
+    before_case: Callable[[GoldenCase], None] | None = None,
+    on_outcome: Callable[[GoldenCase, InvestigationOutcome, CaseResult], None] | None = None,
+    stop: Callable[[], bool] | None = None,
 ) -> EvaluationReport:
-    """Run the cases. A ``partial`` run (subset of the dataset) can never pass the release gate."""
+    """Run the cases. A ``partial`` run (subset of the dataset) can never pass the release gate.
+
+    The optional hooks only observe (``before_case``, ``on_outcome``) or end the run early
+    (``stop``, which makes it partial); they never change how a case is scored.
+    """
     started = datetime.now(UTC)
     eval_settings = _prepare_eval_db(settings, work_dir)
     model = model or OllamaChatModel(settings.agent)
@@ -324,6 +340,11 @@ def run_evaluation(
     results: list[CaseResult] = []
     model_version = model.model_name
     for case in cases:
+        if stop and stop():
+            partial = True
+            break
+        if before_case:
+            before_case(case)
         conn = connect(eval_settings.db_path)
         details = repo.exception_details(conn, case.exception_id)
         conn.close()
@@ -341,6 +362,8 @@ def run_evaluation(
             methodology=methodology,
         )
         results.append(result)
+        if on_outcome:
+            on_outcome(case, outcome, result)
         if progress:
             progress(result)
     metrics = compute_metrics(results)

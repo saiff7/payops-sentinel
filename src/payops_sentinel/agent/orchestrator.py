@@ -8,6 +8,7 @@ truth fetched by the host. Every failure ends in MANUAL_REVIEW; nothing is ever 
 
 from __future__ import annotations
 
+import contextlib
 import json
 import logging
 import re
@@ -84,6 +85,7 @@ class _Run:
     prefetched: list[str] = field(default_factory=list)
     seen_evidence_ids: set[str] = field(default_factory=set)
     failures: Counter[str] = field(default_factory=Counter)
+    draft_log: list[dict[str, Any]] = field(default_factory=list)
     batch_id: str | None = None
     offered: frozenset[str] = frozenset()
 
@@ -332,18 +334,26 @@ class InvestigationOrchestrator:
         last: tuple[FailureCategory, str] = (FailureCategory.INVALID_OUTPUT, "no draft produced")
         for _ in range(self.limits.max_draft_attempts):
             run.draft_attempts += 1
-            reply = await self._chat(messages, response_schema=schema)
+            n = run.draft_attempts
+            try:
+                reply = await self._chat(messages, response_schema=schema)
+            except Exception as exc:  # observed for the log only, then re-raised unchanged
+                _log_draft_attempt(run, n, None, request_error=type(exc).__name__)
+                raise
             try:
                 draft = AgentInvestigationDraft.model_validate_json(reply.content)
             except ValidationError as exc:
                 errors = [f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in exc.errors()]
                 last = (FailureCategory.INVALID_OUTPUT, "; ".join(errors)[:500])
+                _log_draft_attempt(run, n, reply.content, schema_errors=errors)
             else:
                 problems = validate_draft(draft, ctx, run.seen_evidence_ids)
                 if not problems:
+                    _log_draft_attempt(run, n, reply.content, schema_valid=True, accepted=True)
                     return draft
                 errors = [msg for _, msg in problems]
                 last = (problems[0][0], "; ".join(errors)[:500])
+                _log_draft_attempt(run, n, reply.content, schema_valid=True, problems=problems)
             messages.append({"role": "assistant", "content": reply.content[:4000]})
             messages.append({"role": "user", "content": prompts.retry_instruction(errors)})
         raise _Stop(*last)
@@ -448,10 +458,53 @@ class InvestigationOrchestrator:
             content_hash=draft_ref[2] if draft_ref else None,
             tool_calls=run.calls,
             prefetched_tools=run.prefetched,
+            draft_attempt_log=run.draft_log,
             model_turns=run.model_turns,
             draft_attempts=run.draft_attempts,
             duration_ms=duration_ms,
         )
+
+
+def _draft_log_entry(
+    attempt: int,
+    content: str | None,
+    *,
+    schema_valid: bool = False,
+    schema_errors: list[str] | None = None,
+    problems: list[tuple[Any, str]] | None = None,
+    accepted: bool = False,
+    request_error: str | None = None,
+) -> dict[str, Any]:
+    """Diagnostics for one draft attempt, built only after the decision has been made."""
+    json_valid = False
+    if content is not None:
+        try:
+            json.loads(content)
+            json_valid = True
+        except Exception:  # incl. RecursionError: diagnostics must never raise
+            json_valid = False
+    outcome = "accepted" if accepted else "rejected"
+    disposition = "request_failed" if request_error else outcome
+    return {
+        "attempt": attempt,
+        "raw": content[:12_000] if content is not None else None,
+        "raw_truncated": content is not None and len(content) > 12_000,
+        "json_valid": json_valid,
+        "schema_valid": schema_valid,
+        "schema_errors": list(schema_errors or []),
+        "ground_truth_problems": [{"category": str(c), "message": m} for c, m in problems or []],
+        "request_error": request_error,
+        "disposition": disposition,
+    }
+
+
+def _log_draft_attempt(run: _Run, attempt: int, content: str | None, **kwargs: Any) -> None:
+    """Append a diagnostic entry. Any failure here is swallowed: it can never change the outcome."""
+    try:
+        run.draft_log.append(_draft_log_entry(attempt, content, **kwargs))
+    except Exception:
+        with contextlib.suppress(Exception):
+            run.draft_log.append({"attempt": attempt, "diagnostic_error": True})
 
 
 # ------------------------------------------------------------------ application entry point

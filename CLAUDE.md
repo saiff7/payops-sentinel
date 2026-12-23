@@ -48,7 +48,9 @@ Review service (reviewer principal only) → versioned drafts → approvals → 
    to the exception; `requires_human_review` is always true. Any failure → `MANUAL_REVIEW`.
 9. Approval only via `review.service` with reviewer principal, draft id + version + hash.
    Drafts are versioned, never overwritten. Audit rows are append-only (triggers) and hash-chained.
-10. No external LLM APIs, no `:cloud` models, no real personal data.
+10. No external LLM APIs **in the application**, no `:cloud` models, no real personal data.
+    Single exception: `model_comparison/` (evaluation-only, its own entry point, synthetic golden
+    cases only, never imported by the app; a test enforces this). See docs/evaluation_plan.md.
 11. Every new business/security behaviour gets a regression test.
 
 ## Commands
@@ -67,6 +69,8 @@ uv run payops eval-compare A.json B.json  # regression check (non-zero exit on r
 uv run payops backup backups/x.db         # online backup + verification; payops verify-db
 uv run ruff check . && uv run ruff format --check . && uv lock --check
 uv run streamlit run src/payops_sentinel/ui/app.py      # UI (auto-creates DB + reference data)
+uv run python -m payops_sentinel.model_comparison run --provider ollama   # instrumented local baseline
+# hosted (experimental, $0 only): see docs/evaluation_plan.md "Model comparison"; every flag required
 ```
 
 Done = focused tests → full suite → ruff check + format check all pass.
@@ -146,5 +150,18 @@ Synthetic data is generated, never hand-edited: change `synthetic.py`, then `pay
   requested context tools; 1.5.0 prefetches the applicable plan rule.
 - Task-scoped tools: `guardrails.scope_tools` hides `lookup_plan_rule` when no rule applies; calls to
   tools not offered are rejected (`REJECTED_NOT_OFFERED`). Package 0.5.0, prompt 1.2.0, tools 1.1.0.
+- **Model comparison (experimental; smoke-tested only, no full run yet):** `model_comparison/` adds Gemini + Groq adapters behind
+  `ChatModel`, identical instrumentation for every model (`InstrumentedModel`), a pre-send $0 budget
+  guard, case attribution (security / model / infrastructure / unknown), every draft attempt logged by
+  the orchestrator (`draft_attempt_log`), reports in `evals/reports/comparison/<provider>/`, transcripts
+  in git-ignored `evals/comparison_runs/`. Nothing is written to the app DB.
+  Review fixes C1-C8: config/repeat/Retry-After stops, pre-send token reservation + TPM pacing,
+  diagnostics that cannot change outcomes, latency without waits, review sheet from full history
+  with a separate verdicts file, run lock + code hash + INTERRUPTED attempts.
+  Smoke 2026-12-22: Groq `gpt-oss-120b` 2/2 (`EVAL-20261223T001054Z`); Gemini `2.5-flash-lite` closed
+  to new users (`…001920Z`); `3.5-flash-lite` stopped on unsigned prefetched calls (`…003314Z`),
+  then 2/2 with the placeholder (`…015438Z`, compatibility-adjusted). No real tool call tested yet.
+  Opt-in `--gemini-unsigned-prefetch-calls placeholder` = compatibility-adjusted, never equivalent
+  to Qwen/Groq; default stays `stop`.
 - Rule: any prompt/tool/guardrail/model change needs a full `payops evaluate` + compare before release;
   never relax thresholds to make a run pass.

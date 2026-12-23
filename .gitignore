@@ -13,5 +13,7 @@ data/artifacts/*
 !data/artifacts/.gitkeep
 /reports/
 .env
+.env.*
+evals/comparison_runs/
 .DS_Store
 backups/
